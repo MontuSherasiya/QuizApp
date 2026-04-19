@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Interactive Quiz App</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- HOME SCREEN -->
+        <div id="screen-home" class="screen active">
+            <div class="home-header">
+                <h1>QuizMaster</h1>
+                <p>Pick a category and test your knowledge</p>
+            </div>
+            <div class="category-grid" id="cat-grid"></div>
+            <button class="start-btn" id="start-btn" disabled>Choose a category to begin</button>
+            <div class="best-badge" id="best-badge" style="margin-top:1rem;"></div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="screen-quiz" class="screen">
+            <div class="quiz-topbar">
+                <div class="progress-wrap">
+                    <div class="progress-label">
+                        <span id="prog-text">Question 1 of 10</span>
+                        <span id="score-live">Score: 0</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="timer-badge" id="timer-badge">&#9201; <span id="timer-val">15</span>s</div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-meta" id="q-meta"></div>
+                <div class="q-text" id="q-text"></div>
+            </div>
+
+            <div class="options-list" id="options-list"></div>
+            <div class="feedback-box" id="feedback-box"></div>
+
+            <div class="nav-row">
+                <button class="nav-btn" id="prev-btn" disabled>&#8592; Prev</button>
+                <button class="nav-btn primary" id="next-btn" disabled>Next &#8594;</button>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="screen-results" class="screen">
+            <div class="results-header">
+                <div class="score-ring">
+                    <svg width="140" height="140" viewBox="0 0 140 140">
+                        <circle cx="70" cy="70" r="58" fill="none" stroke="#1a1928" stroke-width="12" />
+                        <circle cx="70" cy="70" r="58" fill="none" stroke="url(#rg)" stroke-width="12"
+                            stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round"
+                            id="ring-circle" />
+                        <defs>
+                            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#7f77dd" />
+                                <stop offset="100%" stop-color="#5dcaa5" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-num" id="res-pct">0%</span>
+                        <span class="score-label">SCORE</span>
+                    </div>
+                </div>
+                <div class="results-title" id="res-title">—</div>
+                <div class="results-sub" id="res-sub">—</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-val" id="res-correct" style="color:#5dcaa5">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="res-wrong" style="color:#e24b4a">0</div>
+                    <div class="stat-label">Wrong</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="res-time" style="color:#ef9f27">0s</div>
+                    <div class="stat-label">Avg Time</div>
+                </div>
+            </div>
+
+            <div class="review-list" id="review-list"></div>
+
+            <div class="action-row">
+                <button class="action-btn" id="res-home-btn">&#8592; Home</button>
+                <button class="action-btn primary" id="res-retry-btn">Retry &#8635;</button>
+            </div>
+            <div class="best-badge" id="res-best"></div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
